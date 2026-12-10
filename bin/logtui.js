@@ -26,6 +26,7 @@ console.error = function (msg) {
 // Disable debug logging
 console.debug = () => {};
 
+import { readFileSync } from "fs";
 import { Command } from "commander";
 import chalk from "chalk";
 import { createScanner } from "../lib/scanner.js";
@@ -39,6 +40,10 @@ import {
   listPresets,
 } from "../lib/config.js";
 
+const pkg = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8")
+);
+
 // Create a new command instance
 const program = new Command();
 
@@ -46,7 +51,7 @@ const program = new Command();
 program
   .name("logtui")
   .description("A terminal UI for monitoring blockchain events with Hypersync")
-  .version("0.1.0");
+  .version(pkg.version);
 
 // Main command
 program
@@ -266,23 +271,15 @@ program
       });
     } catch (err) {
       console.error(chalk.red(`Error: ${err.message}`));
-      if (err.stack) {
+      if (options.verbose && err.stack) {
         console.error(chalk.red(err.stack));
       }
       process.exit(1);
     }
   });
 
-// Execute the CLI
-async function main() {
-  try {
-    // Ensure networks are loaded before parsing arguments
-    await fetchNetworks();
-    program.parse(process.argv);
-  } catch (err) {
-    console.error(chalk.red(`Fatal error: ${err.message}`));
-    process.exit(1);
-  }
-}
-
-main();
+// Execute the CLI (the action loads the network list)
+program.parseAsync(process.argv).catch((err) => {
+  console.error(chalk.red(`Fatal error: ${err.message}`));
+  process.exit(1);
+});

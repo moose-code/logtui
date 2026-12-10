@@ -1,6 +1,6 @@
 {
   "name": "logtui",
-  "version": "0.2.5",
+  "version": "0.3.0",
   "description": "A terminal-based UI for monitoring blockchain events using Hypersync",
   "main": "lib/index.js",
   "bin": {
@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "node ./bin/logtui.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "update-networks": "node scripts/update-networks.mjs"
   },
   "keywords": [
     "blockchain",
@@ -23,23 +23,28 @@
   "author": "moose-code envio.dev",
   "license": "MIT",
   "dependencies": {
-    "@envio-dev/hypersync-client": "^1.4.0",
+    "@envio-dev/hypersync-client": "^1.5.0",
     "blessed": "^0.1.81",
-    "blessed-contrib": "^4.11.0",
     "chalk": "^5.4.1",
     "commander": "^12.0.0",
-    "figlet": "^1.8.0",
-    "node-fetch": "^3.3.2",
+    "figlet": "^1.13.0",
     "supports-color": "^10.0.0",
-    "viem": "^2.9.6"
+    "viem": "^2.58.0"
   },
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/moose-code/logtui"
+    "url": "git+https://github.com/moose-code/logtui.git"
   },
   "homepage": "https://envio.dev",
   "engines": {
     "node": ">=18.0.0"
+  },
+  "files": [
+    "bin",
+    "lib"
+  ],
+  "bugs": {
+    "url": "https://github.com/moose-code/logtui/issues"
   }
 }

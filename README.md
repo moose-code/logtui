@@ -28,6 +28,8 @@ HyperSync requires an API token ([docs](https://docs.envio.dev/docs/HyperSync/ap
 export ENVIO_API_TOKEN="your-token-here"
 ```
 
+Requires Node.js 18 or later on macOS or Linux. On Windows, use WSL: the HyperSync client ships no native Windows build.
+
 ## Features
 
 - Real-time monitoring of blockchain events with a beautiful terminal UI
@@ -102,14 +104,15 @@ logtui -e "Transfer(address,address,uint256)" "Approval(address,address,uint256)
 
 ### Network Discovery
 
-LogTUI automatically discovers and caches all networks supported by Hypersync:
+LogTUI reads the list of HyperSync networks from `https://chains.hyperquery.xyz/active_chains`:
 
-1. On first run, it loads the default networks
-2. It then attempts to fetch all available networks from the Hypersync API
-3. Networks are cached locally for future use, even when offline
-4. Use `--refresh-networks` to force update the cached network list
+1. It caches the list in `~/.cache/logtui/networks.json` (or `$XDG_CACHE_HOME/logtui`) and refreshes it once a day
+2. If the API can't be reached, it uses the cache, or the snapshot shipped with the package
+3. Use `--refresh-networks` to refresh the list now
 
-This ensures you always have access to all supported networks, even when working offline.
+Each network connects to its chain-id endpoint, for example `eth` uses `https://1.hypersync.xyz`.
+
+Custom events (`-e`) accept either the canonical form, `Transfer(address,address,uint256)`, or the form with names, `Transfer(address indexed from, address indexed to, uint256 value)`.
 
 ### CLI Options
 
@@ -144,13 +147,13 @@ import {
   fetchNetworks,
 } from "logtui";
 
-// Refresh the network list (optional, will use cache by default)
-// Pass true to force refresh from API: fetchNetworks(true)
+// Load the network list (uses the daily cache by default)
+// Pass true to force a refresh from the API: fetchNetworks(true)
 await fetchNetworks();
 
 // Option 1: Using direct parameters
 createScanner({
-  networkUrl: "https://eth.hypersync.xyz",
+  networkUrl: "https://1.hypersync.xyz",
   eventSignatures: [
     "Transfer(address,address,uint256)",
     "Approval(address,address,uint256)",
@@ -232,15 +235,15 @@ Run `logtui --list-networks` to see the complete, up-to-date list of all support
 ## Development
 
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/logtui.git
+git clone https://github.com/moose-code/logtui.git
 cd logtui
-
-# Install dependencies
 npm install
 
 # Run the development version
 node bin/logtui.js
+
+# Refresh the network snapshot shipped in lib/networks.json (before each release)
+npm run update-networks
 ```
 
 ## Acknowledgements
