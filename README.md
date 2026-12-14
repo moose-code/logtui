@@ -104,7 +104,7 @@ logtui -e "Transfer(address,address,uint256)" "Approval(address,address,uint256)
 
 ### Network Discovery
 
-LogTUI reads the list of HyperSync networks from `https://chains.hyperquery.xyz/active_chains`:
+LogTUI reads the list of HyperSync networks from `https://chains.enviodev.xyz/active_chains`:
 
 1. It caches the list in `~/.cache/logtui/networks.json` (or `$XDG_CACHE_HOME/logtui`) and refreshes it once a day
 2. If the API can't be reached, it uses the cache, or the snapshot shipped with the package

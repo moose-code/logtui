@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Regenerates lib/networks.json, the network list shipped with the package
-// for when chains.hyperquery.xyz can't be reached. Run before a release:
+// for when chains.enviodev.xyz can't be reached. Run before a release:
 //   npm run update-networks
 
 import fs from "fs";
@@ -10,7 +10,7 @@ import { networksFromChains } from "../lib/config.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-const res = await fetch("https://chains.hyperquery.xyz/active_chains");
+const res = await fetch("https://chains.enviodev.xyz/active_chains");
 if (!res.ok) throw new Error(`active_chains responded ${res.status}`);
 const networks = networksFromChains(await res.json());
 const sorted = Object.fromEntries(
